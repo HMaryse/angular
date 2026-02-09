@@ -1,0 +1,84 @@
+
+
+<h3 class="page-title mb-4">Demander un Rendez-vous</h3>
+
+<div class="row g-4">
+  <!-- FORMULAIRE -->
+  <div class="col-md-8">
+    <div class="form-card">
+      <div class="form-header">
+        <i class="bi bi-calendar-plus"></i> Nouvelle demande
+      </div>
+
+      <div class="form-body">
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="bi bi-person"></i> Patient
+          </label>
+          <select class="form-select">
+            <option>-- Sélectionnez un patient --</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="bi bi-heart-pulse"></i> Spécialité
+          </label>
+          <select class="form-select">
+            <option>-- Sélectionnez une spécialité --</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">
+              <i class="bi bi-calendar-event"></i> Date du RV
+            </label>
+            <input type="date" class="form-control">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">
+              <i class="bi bi-clock"></i> Heure du RV
+            </label>
+            <input type="time" class="form-control">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">
+            <i class="bi bi-chat-left-text"></i> Motif de la consultation
+          </label>
+          <textarea class="form-control" rows="3"
+            placeholder="Décrivez le motif de votre consultation..."></textarea>
+        </div>
+
+        <div class="alert alert-success">
+          <i class="bi bi-info-circle"></i>
+          Votre demande sera enregistrée avec le statut
+          <strong>En attente</strong>.
+        </div>
+
+        <div class="text-end">
+          <button class="btn btn-secondary me-2">Annuler</button>
+          <button class="btn btn-main">
+            <i class="bi bi-send"></i> Soumettre la demande
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AIDE -->
+  <div class="col-md-4">
+    <div class="help-card">
+      <h6><i class="bi bi-question-circle"></i> Aide</h6>
+      <ol>
+        <li>Sélectionnez un patient</li>
+        <li>Choisissez la spécialité</li>
+        <li>Définissez la date et l’heure</li>
+        <li>Attendez la confirmation</li>
+      </ol>
+    </div>
+  </div>
+</div>

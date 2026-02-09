@@ -1,0 +1,46 @@
+/* FILTRES */
+.filter-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 5px solid #2e7d32;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.filter-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+  color: #2e7d32;
+}
+
+/* TABLE */
+.table-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+thead {
+  background: #f1f8f4;
+}
+
+thead th {
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+/* BADGES */
+.badge-wait {
+  background: #fbc02d;
+  color: #000;
+}
+
+.badge-ok {
+  background: #2e7d32;
+}
+
+.badge-refuse {
+  background: #c62828;
+}

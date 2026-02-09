@@ -1,1 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  background-color: #f4f6f9;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* NAVBAR */
+.app-navbar {
+  background: linear-gradient(90deg, #1b5e20, #2e7d32);
+}
+
+/* CONTENU */
+.main-content {
+  padding: 25px;
+}
+
+.page-title {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* CARTES STATISTIQUES */
+.card-stat {
+  border-left: 5px solid;
+  padding: 15px;
+}
+
+.stat-green { border-color: #2e7d32; }
+.stat-dark-green { border-color: #1b5e20; }
+.stat-orange { border-color: #f9a825; }
+.stat-red { border-color: #c62828; }
+
+/* BADGES STATUT */
+.badge-wait {
+  background-color: #fbc02d;
+  color: #000;
+}
+
+.badge-ok {
+  background-color: #2e7d32;
+}
+
+.badge-refuse {
+  background-color: #c62828;
+}

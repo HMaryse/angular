@@ -1,0 +1,59 @@
+<h3 class="page-title">Demander un Rendez-vous</h3>
+
+<div class="row">
+  <div class="col-md-8">
+    <form class="card p-4">
+      <div class="mb-3">
+        <label>Patient</label>
+        <select class="form-select">
+          <option>-- Sélectionnez un patient --</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label>Spécialité</label>
+        <select class="form-select">
+          <option>-- Sélectionnez une spécialité --</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Date du RV</label>
+          <input type="date" class="form-control">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Heure du RV</label>
+          <input type="time" class="form-control">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label>Motif de la consultation</label>
+        <textarea class="form-control"></textarea>
+      </div>
+
+      <div class="alert alert-info">
+        Statut : En attente de validation par le médecin
+      </div>
+
+      <div class="text-end">
+        <button class="btn btn-secondary">Annuler</button>
+        <button class="btn btn-primary">Soumettre</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3 bg-light">
+      <h6>Aide</h6>
+      <ol>
+        <li>Sélectionnez un patient</li>
+        <li>Choisissez la spécialité</li>
+        <li>Date et heure</li>
+        <li>Attendez confirmation</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
