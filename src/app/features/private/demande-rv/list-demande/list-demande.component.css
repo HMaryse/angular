@@ -1,0 +1,111 @@
+/* ===== HEADER PAGE ===== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-title-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.page-subtitle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+/* Bouton Nouvelle demande */
+.btn-new {
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+/* ===== FILTRES ===== */
+.filter-card {
+  background: white;
+  padding: 24px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  border-left: 5px solid #2e7d32;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.filter-label {
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+  color: #2e7d32;
+  font-size: 14px;
+}
+
+.form-select {
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+/* ===== TABLE ===== */
+.table-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+thead {
+  background: #f1f8f4;
+}
+
+thead th {
+  font-weight: 600;
+  color: #1b5e20;
+  font-size: 14px;
+  padding: 14px;
+}
+
+tbody td {
+  padding: 14px;
+  font-size: 14px;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f6fbf8;
+}
+
+/* ===== BADGES ===== */
+.badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-wait {
+  background: #fbc02d;
+  color: #000;
+}
+
+.badge-ok {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.badge-refuse {
+  background: #c62828;
+  color: #fff;
+}
+
+/* ===== ACTIONS ===== */
+.btn-outline-success {
+  border-radius: 6px;
+  padding: 4px 10px;
+}

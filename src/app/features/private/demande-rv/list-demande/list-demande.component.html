@@ -1,0 +1,80 @@
+
+
+<!-- HEADER PAGE -->
+<div class="page-header">
+  <div class="page-title-wrapper">
+    <h1><i class="bi bi-list-check"></i> {{ title }}</h1>
+  </div>
+
+  <button routerLink="/private/create-demande" class="btn btn-success btn-new">
+    <i class="bi bi-plus-circle me-2"></i>
+    Nouvelle demande
+  </button>
+</div>
+
+<!-- FILTRES -->
+<div class="filter-card">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <label class="filter-label">
+        <i class="bi bi-funnel me-1"></i>
+        Filtrer par statut
+      </label>
+      <select class="form-select">
+        <option>Tous les statuts</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="filter-label">
+        <i class="bi bi-heart-pulse me-1"></i>
+        Filtrer par spécialité
+      </label>
+      <select class="form-select">
+        <option>Toutes les spécialités</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="table-card">
+  <table class="table table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Spécialité</th>
+        <th>Date demandée</th>
+        <th>Heure</th>
+        <th>Statut</th>
+        <th class="text-center">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for(demande of demandes; track demande.id){
+        <tr>
+          <td>{{ demande.specialite }}</td>
+          <td>{{ demande.dateDemande }}</td>
+          <td>{{ demande.heure }}</td>
+        <td>
+          <span class="badge badge-wait">{{ demande.status }}</span>
+        </td>
+        <td class="text-center">
+          <button class="btn btn-sm btn-outline-success">
+            <i class="bi bi-eye"></i>
+          </button>
+        </td>
+      </tr>
+    }@empty {
+      <tr>
+        <td colspan="5" class="text-center text-muted">
+          <i class="bi bi-inbox me-2"></i>
+          Aucune demande trouvée
+        </td>
+      </tr>
+
+    }
+      
+    </tbody>
+  </table>
+</div>
