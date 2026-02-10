@@ -31,24 +31,99 @@
     }
 */
     //Enum specialite
-    export enum SpecialiteModel {
+    
+    //Ennumeration
+    /*export enum StatutDemandeModel {
+        EN_ATTENTE = "En attente",
+        ACCEPTER = "Acceptée",
+        REFUSER = "Refusée"
+
+        export enum SpecialiteModel {
         CARDIOLOGIE = "Cardiologie",
         GENERALISTE = "Médecin Généraliste",
         OCULISTE = "Oculiste"
     }
-    //Ennumeration
-    export enum StatutDemandeModel {
-        EN_ATTENTE = "En attente",
-        ACCEPTER = "Acceptée",
-        REFUSER = "Refusée"
     }
+    //EXPLICATION
+    class PatietModelV2{
+        private id: number;
+        private nom: string;
+        private prenom: string;
+        private dateNaissance: Date;
+        private email: string;
+        private telephone: string;
+
+        constructor(
+            id: number,
+            nom: string,
+            prenom: string,
+            dateNaissance: Date,
+            email: string,
+            telephone: string
+        ) {
+            this.id = id;
+            this.nom = nom;
+            this.prenom = prenom;
+            this.dateNaissance = dateNaissance;
+            this.email = email;
+            this.telephone = telephone;
+        }
+    }
+        */
+       //Eviter d'utiliser des enumerations mais priviligier les types
+    export type StatutDemandeModel = 
+        'EN_ATTENTE' 
+        | 'ACCEPTER' 
+        | 'REFUSER';
+
+    export type SpecialiteModel = 
+        'CARDIOLOGIE' 
+        | 'GENERALISTE' 
+        | 'OCULISTE' 
+        | 'NEUROLOGIE' 
+        | 'DERMATOLOGIE';
 
     //Interface
     export interface DemandeListeRvModel {
         id: number;
         dateDemande: string;
-        status: StatutDemandeModel;
+        statut: StatutDemandeModel;
         heure: string;
         specialite: SpecialiteModel;
     }
+    
+    export interface DemandeRVFilterModel{
+        specialite?: SpecialiteModel|'';
+        statut?: StatutDemandeModel |'';
+        page?: number;
+        size?: number;
+    }
+
+    export interface DemandeListeReponse{
+        data: DemandeListeRvModel[];
+        totalPages: number;
+        currentPage: number;
+        totalItems: number;
+        pages: number[];
+        size: number;
+    }
+
+    
+
+
+
+
+
+    class PatientModel{
+        constructor(
+            private id: number,
+            private nom: string,
+            private prenom: string,
+            private dateNaissance: Date,
+            private email: string,
+            private telephone: string,
+        ){}
+
+    }
+
     

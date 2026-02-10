@@ -1,6 +1,9 @@
+<!--<input type="text" [value]="title" (input)="onTape($event)" class="form-control" >
+<p>{{ title }}</p>
 
-
-<!-- HEADER PAGE -->
+<input type="text" [(ngModel)]="title"  class="form-control">
+<p>{{ title }}</p>
+-->
 <div class="page-header">
   <div class="page-title-wrapper">
     <h1><i class="bi bi-list-check"></i> {{ title }}</h1>
@@ -20,8 +23,13 @@
         <i class="bi bi-funnel me-1"></i>
         Filtrer par statut
       </label>
-      <select class="form-select">
-        <option>Tous les statuts</option>
+      <select class="form-select" [(ngModel)]="filter.statut" 
+              (change)="onFilterStatusChange()"
+              id="filter-statut">
+        <option value="">Tous les statuts</option>
+        <option value="EN_ATTENTE">En attente</option>
+        <option value="ACCEPTER">Acceptée</option>
+        <option value="REFUSER">Refusée</option>
       </select>
     </div>
 
@@ -30,51 +38,107 @@
         <i class="bi bi-heart-pulse me-1"></i>
         Filtrer par spécialité
       </label>
-      <select class="form-select">
-        <option>Toutes les spécialités</option>
+      <select class="form-select" id="filterSpecialite"
+              [(ngModel)]="filter.specialite" 
+              (change)="onFilterSpecialiteChange()">
+        <option value="">Toutes les spécialités</option>
+        <option value="CARDIOLOGIE">Cardiologie</option>
+        <option value="DERMATOLOGIE">Dermatologie</option>
+        <option value="GENERALISTE">Généraliste</option>
+        <option value="OCULISTE">Oculiste</option>
+        <option value="NEUROLOGIE">Neurologie</option>
       </select>
     </div>
   </div>
 </div>
 
 <!-- TABLE -->
-<div class="table-card">
-  <table class="table table-hover align-middle mb-0">
-    <thead>
-      <tr>
-        <th>Spécialité</th>
-        <th>Date demandée</th>
-        <th>Heure</th>
-        <th>Statut</th>
-        <th class="text-center">Actions</th>
-      </tr>
-    </thead>
+ @if(demandeResponse!=undefined && demandeResponse.data.length > 0) {
+    <div class="table-card"> 
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Spécialité</th>
+              <th>Date demandée</th>
+              <th>Heure</th>
+              <th>Statut</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
 
-    <tbody>
-      @for(demande of demandes; track demande.id){
-        <tr>
-          <td>{{ demande.specialite }}</td>
-          <td>{{ demande.dateDemande }}</td>
-          <td>{{ demande.heure }}</td>
-        <td>
-          <span class="badge badge-wait">{{ demande.status }}</span>
-        </td>
-        <td class="text-center">
-          <button class="btn btn-sm btn-outline-success">
-            <i class="bi bi-eye"></i>
-          </button>
-        </td>
-      </tr>
-    }@empty {
-      <tr>
-        <td colspan="5" class="text-center text-muted">
-          <i class="bi bi-inbox me-2"></i>
-          Aucune demande trouvée
-        </td>
-      </tr>
+          <tbody>
+            @for (demande of demandeResponse?.data || []; track demande.id) {
+              <tr>
+                <td>{{ demande.specialite }}</td>
+                <td>{{ demande.dateDemande }}</td>
+                <td>{{ demande.heure }}</td>
 
-    }
-      
-    </tbody>
-  </table>
-</div>
+                <td>
+                  @if (demande.statut === 'EN_ATTENTE') {
+                    <span class="badge bg-warning text-dark">
+                      <i class="bi bi-hourglass-split me-1"></i>En attente
+                    </span>
+                  } @else if (demande.statut === 'ACCEPTER') {
+                    <span class="badge bg-success">
+                      <i class="bi bi-check-circle-fill me-1"></i>Acceptée
+                    </span>
+                  } @else if (demande.statut === 'REFUSER') {
+                    <span class="badge bg-danger">
+                      <i class="bi bi-x-circle-fill me-1"></i>Refusée
+                    </span>
+                  } @else {
+                    <span class="badge badge-wait">{{ demande.statut }}</span>
+                  }
+                </td>
+
+                <td class="text-center">
+                  <button class="btn btn-sm btn-outline-success">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="text-center">
+                  <div class="alert alert-info">
+                    <strong>Pas de demande disponible</strong>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+    </div>
+    <!-- PAGINATION -->
+    <div class="d-flex justify-content-center mt-4">
+      <nav aria-label="Pagination demandes">
+        <ul class="pagination">
+
+          <li class="page-item disabled">
+            <a class="page-link" href="#">
+              <i class="bi bi-chevron-left"></i>
+            </a>
+          </li>
+          @for(indexPage of demandeResponse.pages; track indexPage) {
+            <li class="page-item" [class.active]="indexPage === demandeResponse.currentPage">
+              <a class="page-link" href="#" (click)="onPageChange(indexPage)">{{ indexPage }}</a>
+            </li>
+          }
+
+          <li class="page-item">
+            <a class="page-link" href="#">
+              <i class="bi bi-chevron-right"></i>
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+    </div>
+  } @else {
+    <div class="alert alert-info text-center">
+      <i class="bi bi-info-circle me-2"></i>
+      Aucune demande trouvée
+    </div>
+  }
+
+

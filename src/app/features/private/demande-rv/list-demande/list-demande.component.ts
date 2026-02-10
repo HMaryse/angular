@@ -1,22 +1,48 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { DemandeListeRvModel,StatutDemandeModel,SpecialiteModel } from '../../models/demande.model';
+import { DemandeListeRvModel,StatutDemandeModel,SpecialiteModel, DemandeRVFilterModel, DemandeListeReponse } from '../../models/demande.model';
+
+import { DemandeService } from '../services/demande.service';
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
   selector: 'app-list-demande',
-  imports: [RouterLink],
+  imports: [RouterLink,FormsModule],
   templateUrl: './list-demande.component.html',
   styleUrl: './list-demande.component.css'
 })
-export class ListDemandeComponent {
-   title: string = "Mes demandes de RV";
+export class ListDemandeComponent implements OnInit {
+  title: string = "Mes demandes de RV";
 
-   demandes:DemandeListeRvModel[] = [
-    { id: 1, dateDemande: '2024-07-01', heure: '10:00', status: StatutDemandeModel.EN_ATTENTE,specialite: SpecialiteModel.CARDIOLOGIE },
-    { id: 2, dateDemande: '2024-07-05', heure: '14:00', status: StatutDemandeModel.ACCEPTER,specialite: SpecialiteModel.GENERALISTE },
-    { id: 3, dateDemande: '2024-07-10', heure: '09:00', status: StatutDemandeModel.REFUSER,specialite: SpecialiteModel.OCULISTE }
-  ];
+  demandeResponse?:DemandeListeReponse;
+  filter:DemandeRVFilterModel = {
+    specialite: '',
+    statut: 'EN_ATTENTE'
 
-  
+  }
+  constructor(private demandeService: DemandeService) {
+  }
+  ngOnInit(): void {
+    //recuperer les demandes de RV depuis le service
+    this.loadDemandes();
+  }
+  /*onTape($event: any) {
+    this.title = $event.target.value;
+  }*/
+  onFilterStatusChange(): void{
+    //console.log("Statut selectionnee :", this.filter.statut);
+    this.loadDemandes();
+  }
+  onFilterSpecialiteChange(): void{
+    //console.log("Specialite selectionnee :", this.filter.specialite);
+    this.loadDemandes();
+  }
+  private loadDemandes(): void {
+    this.demandeResponse = this.demandeService.getDemandesRV(this.filter);
+  }
+  onPageChange(indexPage: number): void{
+      this.filter.page = indexPage;
+      this.demandeResponse = this.demandeService.getDemandesRV(this.filter);
+  }
 }

@@ -22,7 +22,7 @@
   color: #6c757d;
 }
 
-/* Bouton Nouvelle demande */
+
 .btn-new {
   padding: 10px 20px;
   font-weight: 600;
@@ -108,4 +108,29 @@ tbody td {
 .btn-outline-success {
   border-radius: 6px;
   padding: 4px 10px;
+}
+/* PAGINATION VERTE */
+.pagination .page-link {
+  color: #2e7d32;              /* texte vert */
+  border-color: #2e7d32;
+}
+
+.pagination .page-link:hover {
+  background-color: #e8f5e9;   /* vert clair */
+  color: #1b5e20;
+  border-color: #2e7d32;
+}
+
+/* Page active */
+.pagination .page-item.active .page-link {
+  background-color: #2e7d32;   /* vert foncé */
+  border-color: #2e7d32;
+  color: #ffffff;
+}
+
+/* Boutons désactivés */
+.pagination .page-item.disabled .page-link {
+  color: #a5d6a7;
+  border-color: #c8e6c9;
+  background-color: #f1f8f4;
 }
