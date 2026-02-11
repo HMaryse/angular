@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { MOCK_DEMANDES } from '../../../../mocks/demande.mock';
+import { MOCK_DEMANDES } from '@mocks';
 import { DemandeListeReponse, DemandeListeRvModel, DemandeRVFilterModel } from '../../models/demande.model';
 import { environment } from '../../../../../environments/environment.development';
 
@@ -13,6 +13,10 @@ export class DemandeService {
   constructor() { }
 
   public getDemandesRV(filtreDemande: DemandeRVFilterModel): DemandeListeReponse {
+    //simuler un appel asynchrone vers un backend pour recuperer les demandes de RV en fonction des filtres
+    setTimeout(() => {
+      console.log("appel backend :");
+    }, 1000);
     let demandes = [...MOCK_DEMANDES];
     if(filtreDemande.statut){
       demandes = demandes.filter(d => d.statut === filtreDemande.statut);
@@ -30,9 +34,9 @@ export class DemandeService {
     for(let i=1; i<=totalPages; i++){
       pages.push(i);
     }*/
+    
 
     const pages: number[] = Array.from({ length: totalPages }, (_, i) => i + 1);
-
     const demandesByPage = demandes.slice(startIndex, endIndex);
     return {
         data: demandesByPage,

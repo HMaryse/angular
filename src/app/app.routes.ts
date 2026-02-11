@@ -6,11 +6,14 @@ import { LoginComponent } from './features/public/login/login.component';
 import { PatientComponent } from './features/public/patient/patient.component';
 import { PublicComponent } from './features/public/public.component';
 import { PrivateComponent } from './features/private/private.component';
+import { isConnectGuard } from './core/guards/is-connect.guard';
 
 export const routes: Routes = [
   //private routes
   {
     path: 'private',
+    canActivate : [isConnectGuard],
+    canActivateChild: [isConnectGuard],
     component: PrivateComponent,
     children: [
       {

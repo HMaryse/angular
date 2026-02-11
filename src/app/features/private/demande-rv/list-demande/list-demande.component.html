@@ -24,7 +24,7 @@
         Filtrer par statut
       </label>
       <select class="form-select" [(ngModel)]="filter.statut" 
-              (change)="onFilterStatusChange()"
+              (change)="onFilterStatusAndSpecialiteChange()"
               id="filter-statut">
         <option value="">Tous les statuts</option>
         <option value="EN_ATTENTE">En attente</option>
@@ -40,7 +40,7 @@
       </label>
       <select class="form-select" id="filterSpecialite"
               [(ngModel)]="filter.specialite" 
-              (change)="onFilterSpecialiteChange()">
+              (change)="onFilterStatusAndSpecialiteChange()">
         <option value="">Toutes les spécialités</option>
         <option value="CARDIOLOGIE">Cardiologie</option>
         <option value="DERMATOLOGIE">Dermatologie</option>
@@ -67,28 +67,24 @@
           </thead>
 
           <tbody>
-            @for (demande of demandeResponse?.data || []; track demande.id) {
+            @for (demande of demandeResponse.data || []; track demande.id) {
               <tr>
                 <td>{{ demande.specialite }}</td>
                 <td>{{ demande.dateDemande }}</td>
                 <td>{{ demande.heure }}</td>
 
-                <td>
-                  @if (demande.statut === 'EN_ATTENTE') {
-                    <span class="badge bg-warning text-dark">
+                <td [ngSwitch]="demande.statut">
+                    <span *ngSwitchCase="'EN_ATTENTE'" class="badge bg-warning text-dark">
                       <i class="bi bi-hourglass-split me-1"></i>En attente
-                    </span>
-                  } @else if (demande.statut === 'ACCEPTER') {
-                    <span class="badge bg-success">
+                    </span> 
+                    <span *ngSwitchCase="'ACCEPTER'" class="badge bg-success">
                       <i class="bi bi-check-circle-fill me-1"></i>Acceptée
-                    </span>
-                  } @else if (demande.statut === 'REFUSER') {
-                    <span class="badge bg-danger">
+                    </span>              
+                    <span *ngSwitchCase="'REFUSER'" class="badge bg-danger">
                       <i class="bi bi-x-circle-fill me-1"></i>Refusée
-                    </span>
-                  } @else {
-                    <span class="badge badge-wait">{{ demande.statut }}</span>
-                  }
+                    </span>                 
+                    <span *ngSwitchDefault class="badge bg-secondary"><i class="bi bi-question-circle-fill me-1"></i>Inconnu</span>
+                  
                 </td>
 
                 <td class="text-center">
@@ -114,8 +110,8 @@
       <nav aria-label="Pagination demandes">
         <ul class="pagination">
 
-          <li class="page-item disabled">
-            <a class="page-link" href="#">
+          <li class="page-item" [class.disabled]="desactivePrecedent">
+            <a class="page-link" href="#" (click)="onPageChange(demandeResponse.currentPage - 1)">
               <i class="bi bi-chevron-left"></i>
             </a>
           </li>
@@ -125,8 +121,8 @@
             </li>
           }
 
-          <li class="page-item">
-            <a class="page-link" href="#">
+          <li class="page-item" [class.disabled]="desactiveSuivant">
+            <a class="page-link" href="#" (click)="onPageChange(demandeResponse.currentPage + 1)">
               <i class="bi bi-chevron-right"></i>
             </a>
           </li>

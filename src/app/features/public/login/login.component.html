@@ -1,14 +1,14 @@
 <div class="login-container">
   <div class="login-card">
-    <!-- Titre -->
+    
     <div class="login-header">
       <i class="bi bi-person-circle"></i>
-      <h4>Connexion Patient</h4>
+      <h4>Connectez vous</h4>
       <p>Accédez à votre espace personnel</p>
     </div>
 
     <!-- Formulaire -->
-    <form>
+    <form #loginForm="ngForm" (ngSubmit)="onLogin()">
       <div class="mb-3">
         <label class="form-label">
           <i class="bi bi-envelope"></i>
@@ -16,8 +16,10 @@
         </label>
         <input
           type="email"
+          name="email"
           class="form-control"
           placeholder="exemple@email.com"
+          [(ngModel)]="userLogin.email"
         />
       </div>
 
@@ -28,8 +30,10 @@
         </label>
         <input
           type="password"
+          name="password"
           class="form-control"
           placeholder="********"
+          [(ngModel)]="userLogin.password"
         />
       </div>
 
@@ -59,4 +63,5 @@
     </div>
   </div>
 </div>
+
 

@@ -4,11 +4,12 @@ import { DemandeListeRvModel,StatutDemandeModel,SpecialiteModel, DemandeRVFilter
 
 import { DemandeService } from '../services/demande.service';
 import { FormsModule } from '@angular/forms';
+import { NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
 
 @Component({
   selector: 'app-list-demande',
-  imports: [RouterLink,FormsModule],
+  imports: [RouterLink,FormsModule,NgSwitchCase,NgSwitch,NgSwitchDefault],
   templateUrl: './list-demande.component.html',
   styleUrl: './list-demande.component.css'
 })
@@ -30,19 +31,25 @@ export class ListDemandeComponent implements OnInit {
   /*onTape($event: any) {
     this.title = $event.target.value;
   }*/
-  onFilterStatusChange(): void{
+  onFilterStatusAndSpecialiteChange(): void{
     //console.log("Statut selectionnee :", this.filter.statut);
     this.loadDemandes();
   }
-  onFilterSpecialiteChange(): void{
+  //onFilterSpecialiteChange(): void{
     //console.log("Specialite selectionnee :", this.filter.specialite);
-    this.loadDemandes();
-  }
+    //this.loadDemandes();
+  //}
   private loadDemandes(): void {
     this.demandeResponse = this.demandeService.getDemandesRV(this.filter);
   }
   onPageChange(indexPage: number): void{
       this.filter.page = indexPage;
-      this.demandeResponse = this.demandeService.getDemandesRV(this.filter);
+      this.loadDemandes();
+  }
+  get desactivePrecedent(): boolean{
+    return !(this.demandeResponse!=undefined && this.demandeResponse.currentPage > 1) ;
+  }
+  get desactiveSuivant(): boolean{
+    return !(this.demandeResponse!=undefined && this.demandeResponse.currentPage < this.demandeResponse.totalPages) ;
   }
 }
