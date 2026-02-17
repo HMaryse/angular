@@ -1,1 +1,180 @@
-<p>patient works!</p>
+<div class="container mt-4">
+
+  
+  <div class="page-header mb-4">
+    <h2 class="page-title">
+      <i class="bi bi-person-plus-fill me-2"></i>
+      Créer un Nouveau Patient
+    </h2>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="form-card">
+        @if(messageSuccess) {
+          <div class="alert alert-success">
+            {{ messageSuccess }}
+          </div>
+        }
+        
+        <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">
+                <i class="bi bi-hash me-1"></i>
+                Numéro Patient
+              </label>
+              <input type="text" class="form-control" formControlName="numero"
+              [ngClass]="{
+                'is-invalid': isFieldInvalid('numero'),
+                'is-valid': !isFieldInvalid('numero')
+                }"
+              >
+              @if(isFieldInvalid('numero')) {
+                @if(f['numero'].errors?.['required']) {
+                    <div class="text-danger mt-1">
+                      Le numéro patient est requis
+                    </div>
+                }
+                @if(f['numero']?.errors?.['minlength']) {
+                    <div class="text-danger mt-1">
+                      Le numéro patient doit comporter au moins 7 caractères
+                    </div>
+                }
+                <div class="text-danger mt-1">
+                  Le numéro patient est requis
+                </div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">
+                <i class="bi bi-person me-1"></i>
+                Nom
+              </label>
+              <input type="text" class="form-control" formControlName="nom"
+              [ngClass]="{
+                'is-invalid': isFieldInvalid('nom'),
+                'is-valid': !isFieldInvalid('nom')
+                }"
+              >
+              @if(isFieldInvalid('nom')) {
+                    @if(f['nom']?.errors?.['required']) {
+                        <div class="text-danger mt-1">
+                        Le nom est requis
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">
+                <i class="bi bi-person-badge me-1"></i>
+                Prénom
+              </label>
+              <input type="text" class="form-control" formControlName="prenom"
+              [ngClass]="{
+                'is-invalid': isFieldInvalid('prenom'),
+                'is-valid': !isFieldInvalid('prenom')
+                }">
+              @if(isFieldInvalid('prenom')) {
+                @if(f['prenom']?.errors?.['required']) {
+                    <div class="text-danger mt-1">
+                      Le prénom est requis
+                    </div>
+                }
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">
+                <i class="bi bi-telephone me-1"></i>
+                Téléphone
+              </label>
+              <textarea type="text" class="form-control" formControlName="telephone"
+              [ngClass]="{
+                'is-invalid': isFieldInvalid('telephone'),
+                'is-valid': !isFieldInvalid('telephone')
+                }"></textarea>
+              @if(isFieldInvalid('telephone')) {
+                @if(f['telephone']?.errors?.['required']) {
+                    <div class="text-danger mt-1">
+                      Le numéro de téléphone est requis
+                    </div>
+                }
+              }
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">
+                <i class="bi bi-geo-alt me-1"></i>
+                Adresse
+              </label>
+              <input type="text" class="form-control" formControlName="adresse" placeholder="Rue, Code postal, Ville">
+              @if(isFieldInvalid('adresse')) {
+                @if(f['adresse']?.errors?.['required']) {
+                    <div class="text-danger mt-1">
+                      L'adresse est requise
+                    </div>
+                }
+              }
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">
+                <i class="bi bi-file-medical me-1"></i>
+                Antécédents Médicaux
+              </label>
+              <textarea class="form-control" rows="4" formControlName="antecedents"
+                placeholder="Décrivez vos antécédents médicaux, allergies, maladies chroniques...">
+              </textarea>
+            </div>
+
+          </div>
+
+          <div class="text-end mt-4">
+            <button type="button" (click)="onReset()" class="btn btn-outline-secondary me-2">
+              Annuler
+            </button>
+
+            <button type="submit" class="btn btn-main"[disabled]="patientForm.invalid">
+              <i class="bi bi-check-circle me-1"></i>
+              Créer Patient
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+    <!-- BLOC INFORMATION -->
+    <div class="col-lg-4">
+      <div class="info-card">
+
+        <h5 class="info-title">
+          <i class="bi bi-info-circle me-2"></i>
+          Informations
+        </h5>
+
+        <p class="info-text">
+          Veuillez remplir tous les champs avec les informations correctes du patient.
+        </p>
+
+        <div class="required-list mt-3">
+          <p class="fw-bold mb-2">Champs obligatoires :</p>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Numéro Patient</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Nom</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Prénom</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Téléphone</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Adresse</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+

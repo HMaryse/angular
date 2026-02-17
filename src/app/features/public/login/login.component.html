@@ -8,7 +8,7 @@
     </div>
 
     <!-- Formulaire -->
-    <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+    <form #formCtrl="ngForm" (ngSubmit)="onLogin(formCtrl)">
       <div class="mb-3">
         <label class="form-label">
           <i class="bi bi-envelope"></i>
@@ -19,8 +19,21 @@
           name="email"
           class="form-control"
           placeholder="exemple@email.com"
+          required
+          #loginCtrl="ngModel"
           [(ngModel)]="userLogin.email"
+          [ngClass]="{
+            'is-invalid': isFieldInvalid('email', formCtrl),
+            'is-valid': !isFieldInvalid('email', formCtrl)
+            }"
         />
+        @if(isFieldInvalid('email', formCtrl)) {
+          @if(loginCtrl.errors?.['required']) {
+            <div class="text-danger mt-1">
+              Email est requis
+            </div>
+          }
+        }
       </div>
 
       <div class="mb-3">
@@ -33,8 +46,19 @@
           name="password"
           class="form-control"
           placeholder="********"
+          minlength="5"
+          required
+          #passwordCtrl="ngModel"
           [(ngModel)]="userLogin.password"
+          [class.is-invalid]="isFieldInvalid('password', formCtrl)"
         />
+        @if(isFieldInvalid('password', formCtrl)) {
+          @if(passwordCtrl.errors?.['required']) {
+            <div class="text-danger mt-1">
+              Mot de passe est requis
+            </div>
+          }
+        }
       </div>
 
       <div class="d-flex justify-content-between align-items-center mb-3">
@@ -48,7 +72,7 @@
         <a href="#" class="forgot-link">Mot de passe oublié ?</a>
       </div>
 
-      <button type="submit" class="btn btn-success w-100 btn-login">
+      <button type="submit" [disabled]="formCtrl.invalid" class="btn btn-success w-100 btn-login">
         <i class="bi bi-box-arrow-in-right me-2"></i>
         Se connecter
       </button>
