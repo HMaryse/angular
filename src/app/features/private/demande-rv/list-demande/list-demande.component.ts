@@ -5,6 +5,7 @@ import { DemandeListeRvModel,StatutDemandeModel,SpecialiteModel, DemandeRVFilter
 import { DemandeService } from '../services/demande.service';
 import { FormsModule } from '@angular/forms';
 import { NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
+import { DemandeMockService } from '../services/demande.mock.service';
 
 
 @Component({
@@ -22,7 +23,11 @@ export class ListDemandeComponent implements OnInit {
     statut: 'EN_ATTENTE'
 
   }
-  constructor(private demandeService: DemandeService) {
+  subscription: any;
+  constructor(private demandeService: DemandeMockService) {
+  }
+  ngOnDestroy():void{
+    alert("ListDemandeCompnent detruit");
   }
   ngOnInit(): void {
     //recuperer les demandes de RV depuis le service
@@ -40,7 +45,16 @@ export class ListDemandeComponent implements OnInit {
     //this.loadDemandes();
   //}
   private loadDemandes(): void {
-    this.demandeResponse = this.demandeService.getDemandesRV(this.filter);
+    this.subscription = this.demandeService.getDemandesRV(this.filter).subscribe({
+      next: (response:DemandeListeReponse) => {
+        this.demandeResponse = response;
+      },
+      error: (error) => {
+        console.error("Erreur lors du chargement des demandes de RV:", error);
+      },
+      complete: () => {console.log("Chargement des demandes de RV terminé.");
+      }
+    });
   }
   onPageChange(indexPage: number): void{
       this.filter.page = indexPage;
