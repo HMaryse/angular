@@ -1,16 +1,19 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DemandeListeRvModel,StatutDemandeModel,SpecialiteModel, DemandeRVFilterModel, DemandeListeReponse } from '../../models/demande.model';
 
-import { DemandeService } from '../services/demande.service';
 import { FormsModule } from '@angular/forms';
-import { NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
+import { CommonModule, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 import { DemandeMockService } from '../services/demande.mock.service';
+import { DEMANDE_SERVICE_TOKEN, DemandeServiceInterface } from '../services/interfaces/demande.interface.service';
+import { AlertComponent } from "../../../../shared/components/alert/alert.component";
+import { BadgeComponent } from '../../../../shared/components/badge/badge.component';
+import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
+
 
 
 @Component({
-  selector: 'app-list-demande',
-  imports: [RouterLink,FormsModule,NgSwitchCase,NgSwitch,NgSwitchDefault],
+  imports: [CommonModule,RouterLink, FormsModule, AlertComponent,BadgeComponent,PaginationComponent],
   templateUrl: './list-demande.component.html',
   styleUrl: './list-demande.component.css'
 })
@@ -20,17 +23,23 @@ export class ListDemandeComponent implements OnInit {
   demandeResponse?:DemandeListeReponse;
   filter:DemandeRVFilterModel = {
     specialite: '',
-    statut: 'EN_ATTENTE'
+    statut: ''
 
   }
   subscription: any;
-  constructor(private demandeService: DemandeMockService) {
+  constructor(
+    private cdr:ChangeDetectorRef,
+    private route:ActivatedRoute,
+    @Inject(DEMANDE_SERVICE_TOKEN) private demandeService: DemandeServiceInterface
+  ) {
   }
   ngOnDestroy():void{
-    alert("ListDemandeCompnent detruit");
+    this.subscription?.unsubscribe();
   }
   ngOnInit(): void {
     //recuperer les demandes de RV depuis le service
+    console.log("DATA RESOLVER :", this.route.snapshot.data);
+    this.demandeResponse = this.route.snapshot.data['demandes'] as DemandeListeReponse;
     this.loadDemandes();
   }
   /*onTape($event: any) {

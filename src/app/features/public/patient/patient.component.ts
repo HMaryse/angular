@@ -20,7 +20,7 @@ export class PatientComponent {
       nom: ['', [Validators.required]],
       prenom: ['', [Validators.required]],
       adresse: ['', [Validators.required]],
-      telephone: ['', [Validators.required]],
+      telephone: ['', [Validators.required,Validators.pattern(/^(77|78|75)[0-9]{7}$/)]],
       antecedents: [''],
     });
 }

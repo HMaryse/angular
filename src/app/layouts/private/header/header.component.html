@@ -1,69 +1,123 @@
-<nav class="navbar navbar-expand-lg navbar-dark app-navbar">
-  <div class="container-fluid">
-    <a class="navbar-brand fw-bold">
-      <i class="bi bi-calendar-check"></i> Gestion RV 
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar shadow-sm py-2">
+  <div class="container-fluid px-4">
+
+    <!-- LOGO -->
+    <a class="navbar-brand fw-bold d-flex align-items-center">
+      <i class="bi bi-calendar-check-fill me-2 fs-5"></i>
+      Gestion RV
     </a>
 
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+    <!-- TOGGLE MOBILE -->
+    <button class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
+    <!-- MENU -->
     <div class="collapse navbar-collapse" id="menu">
-      <ul class="navbar-nav me-auto">
+
+      <!-- NAVIGATION -->
+      <ul class="navbar-nav me-auto align-items-lg-center gap-lg-2">
+
         <li class="nav-item">
-          <a class="nav-link" routerLinkActive="active" routerLink="/private/dash">
+          <a class="nav-link d-flex align-items-center"
+             routerLinkActive="active"
+             routerLink="/private/dash">
+
+            <i class="bi bi-speedometer2 me-2"></i>
             Tableau de bord
+
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLinkActive="active" routerLink="/private/create-demande">
+          <a class="nav-link d-flex align-items-center"
+             routerLinkActive="active"
+             routerLink="/private/create-demande">
+
+            <i class="bi bi-plus-circle me-2"></i>
             Demander RV
+
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLinkActive="active" routerLink="/private/list-demande">
+          <a class="nav-link d-flex align-items-center"
+             routerLinkActive="active"
+             routerLink="/private/list-demande">
+
+            <i class="bi bi-list-check me-2"></i>
             Mes demandes
+
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link" routerLinkActive="active" routerLink="/private/form-demande">
+          <a class="nav-link d-flex align-items-center"
+             routerLinkActive="active"
+             routerLink="/private/form-demande">
+
+            <i class="bi bi-calendar2-week me-2"></i>
             Mes RV
+
           </a>
         </li>
+
       </ul>
 
-      <!-- MENU DEROULANT PATIENT -->
-      <ul class="navbar-nav">
+
+      <!-- UTILISATEUR -->
+      <ul class="navbar-nav align-items-center">
+
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle text-white"
+
+          <a class="nav-link dropdown-toggle d-flex align-items-center px-3"
              href="#"
              role="button"
              data-bs-toggle="dropdown"
              aria-expanded="false">
-            <i class="bi bi-person-circle me-1"></i> Patient
+
+            <i class="bi bi-person-circle fs-5 me-2"></i>
+
+            <span class="fw-semibold">
+              {{currentUser.user.role}}
+            </span>
+
           </a>
 
-          <ul class="dropdown-menu dropdown-menu-end">
+          <!-- MENU DROPDOWN -->
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+
             <li>
-              <a class="dropdown-item" routerLink="/private/parametre">
-                <i class="bi bi-gear me-2"></i> Paramètre
+              <a class="dropdown-item d-flex align-items-center"
+                 routerLink="/private/parametre">
+
+                <i class="bi bi-gear me-2"></i>
+                Paramètre
+
               </a>
             </li>
 
             <li><hr class="dropdown-divider"></li>
 
             <li>
-              <a class="dropdown-item text-danger" (click)="logout()" routerLink="/login">
-                <i class="bi bi-box-arrow-right me-2"></i> Déconnexion
+              <a class="dropdown-item d-flex align-items-center text-danger"
+                 (click)="logout()"
+                 routerLink="/login">
+
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Déconnexion
+
               </a>
             </li>
+
           </ul>
+
         </li>
+
       </ul>
-      
 
     </div>
   </div>

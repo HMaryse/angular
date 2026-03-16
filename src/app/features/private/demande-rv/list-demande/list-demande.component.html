@@ -1,140 +1,186 @@
-<!--<input type="text" [value]="title" (input)="onTape($event)" class="form-control" >
-<p>{{ title }}</p>
+<!-- HEADER -->
+<div class="container-fluid mt-3">
 
-<input type="text" [(ngModel)]="title"  class="form-control">
-<p>{{ title }}</p>
--->
-<div class="page-header">
-  <div class="page-title-wrapper">
-    <h1><i class="bi bi-list-check"></i> {{ title }}</h1>
+  <div class="d-flex justify-content-between align-items-center mb-4 page-header">
+    
+    <div class="page-title-wrapper">
+      <h2 class="fw-bold text-dark mb-0">
+        <i class="bi bi-list-check me-2 text-success"></i>
+        {{ title }}
+      </h2>
+      <small class="text-muted">
+        Consultez et gérez toutes vos demandes de rendez-vous
+      </small>
+    </div>
+
+    <button routerLink="/private/create-demande"
+            class="btn btn-success shadow-sm px-4">
+      <i class="bi bi-plus-circle me-2"></i>
+      Nouvelle demande
+    </button>
+
   </div>
 
-  <button routerLink="/private/create-demande" class="btn btn-success btn-new">
-    <i class="bi bi-plus-circle me-2"></i>
-    Nouvelle demande
-  </button>
-</div>
 
-<!-- FILTRES -->
-<div class="filter-card">
-  <div class="row g-4">
-    <div class="col-md-4">
-      <label class="filter-label">
-        <i class="bi bi-funnel me-1"></i>
-        Filtrer par statut
-      </label>
-      <select class="form-select" [(ngModel)]="filter.statut" 
-              (change)="onFilterStatusAndSpecialiteChange()"
-              id="filter-statut">
-        <option value="">Tous les statuts</option>
-        <option value="EN_ATTENTE">En attente</option>
-        <option value="ACCEPTER">Acceptée</option>
-        <option value="REFUSER">Refusée</option>
-      </select>
-    </div>
+  <!-- FILTRES -->
+  <div class="card shadow-sm border-0 mb-4 filter-card">
+    <div class="card-body">
 
-    <div class="col-md-4">
-      <label class="filter-label">
-        <i class="bi bi-heart-pulse me-1"></i>
-        Filtrer par spécialité
-      </label>
-      <select class="form-select" id="filterSpecialite"
-              [(ngModel)]="filter.specialite" 
-              (change)="onFilterStatusAndSpecialiteChange()">
-        <option value="">Toutes les spécialités</option>
-        <option value="CARDIOLOGIE">Cardiologie</option>
-        <option value="DERMATOLOGIE">Dermatologie</option>
-        <option value="GENERALISTE">Généraliste</option>
-        <option value="OCULISTE">Oculiste</option>
-        <option value="NEUROLOGIE">Neurologie</option>
-      </select>
+      <div class="row g-4">
+
+        <!-- FILTRE STATUT -->
+        <div class="col-md-4">
+          <label class="form-label fw-semibold text-muted">
+            <i class="bi bi-funnel me-1"></i>
+            Filtrer par statut
+          </label>
+
+          <select class="form-select shadow-sm"
+                  [(ngModel)]="filter.statut"
+                  (change)="onFilterStatusAndSpecialiteChange()"
+                  id="filter-statut">
+
+            <option value="">Tous les statuts</option>
+            <option value="EN_ATTENTE">En attente</option>
+            <option value="ACCEPTER">Acceptée</option>
+            <option value="REFUSER">Refusée</option>
+
+          </select>
+        </div>
+
+
+        <!-- FILTRE SPECIALITE -->
+        <div class="col-md-4">
+          <label class="form-label fw-semibold text-muted">
+            <i class="bi bi-heart-pulse me-1"></i>
+            Filtrer par spécialité
+          </label>
+
+          <select class="form-select shadow-sm"
+                  id="filterSpecialite"
+                  [(ngModel)]="filter.specialite"
+                  (change)="onFilterStatusAndSpecialiteChange()">
+
+            <option value="">Toutes les spécialités</option>
+            <option value="CARDIOLOGIE">Cardiologie</option>
+            <option value="DERMATOLOGIE">Dermatologie</option>
+            <option value="GENERALISTE">Généraliste</option>
+            <option value="OCULISTE">Oculiste</option>
+            <option value="NEUROLOGIE">Neurologie</option>
+
+          </select>
+        </div>
+
+      </div>
+
     </div>
   </div>
-</div>
 
-<!-- TABLE -->
- @if(demandeResponse!=undefined && demandeResponse.data.length > 0) {
-    <div class="table-card"> 
-        <table class="table table-hover align-middle mb-0">
-          <thead>
-            <tr>
-              <th>Spécialité</th>
-              <th>Date demandée</th>
-              <th>Heure</th>
-              <th>Statut</th>
-              <th class="text-center">Actions</th>
-            </tr>
-          </thead>
 
-          <tbody>
-            @for (demande of demandeResponse.data || []; track demande.id) {
-              <tr>
-                <td>{{ demande.specialite }}</td>
-                <td>{{ demande.dateDemande }}</td>
-                <td>{{ demande.heure }}</td>
 
-                <td [ngSwitch]="demande.statut">
-                    <span *ngSwitchCase="'EN_ATTENTE'" class="badge bg-warning text-dark">
-                      <i class="bi bi-hourglass-split me-1"></i>En attente
-                    </span> 
-                    <span *ngSwitchCase="'ACCEPTER'" class="badge bg-success">
-                      <i class="bi bi-check-circle-fill me-1"></i>Acceptée
-                    </span>              
-                    <span *ngSwitchCase="'REFUSER'" class="badge bg-danger">
-                      <i class="bi bi-x-circle-fill me-1"></i>Refusée
-                    </span>                 
-                    <span *ngSwitchDefault class="badge bg-secondary"><i class="bi bi-question-circle-fill me-1"></i>Inconnu</span>
-                  
-                </td>
+  <!-- TABLE -->
+  @if(demandeResponse!=undefined && demandeResponse.data.length > 0) {
 
-                <td class="text-center">
-                  <button class="btn btn-sm btn-outline-success">
-                    <i class="bi bi-eye"></i>
-                  </button>
-                </td>
-              </tr>
-            } @empty {
-              <tr>
-                <td colspan="5" class="text-center">
-                  <div class="alert alert-info">
-                    <strong>Pas de demande disponible</strong>
-                  </div>
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-    </div>
-    <!-- PAGINATION -->
-    <div class="d-flex justify-content-center mt-4">
-      <nav aria-label="Pagination demandes">
-        <ul class="pagination">
+  <div class="card shadow-sm border-0 table-card">
 
-          <li class="page-item" [class.disabled]="desactivePrecedent">
-            <a class="page-link" href="#" (click)="onPageChange(demandeResponse.currentPage - 1)">
-              <i class="bi bi-chevron-left"></i>
-            </a>
-          </li>
-          @for(indexPage of demandeResponse.pages; track indexPage) {
-            <li class="page-item" [class.active]="indexPage === demandeResponse.currentPage">
-              <a class="page-link" href="#" (click)="onPageChange(indexPage)">{{ indexPage }}</a>
-            </li>
+    <div class="card-body p-0">
+
+      <table class="table table-hover align-middle mb-0">
+
+        <thead class="table-light">
+          <tr class="text-muted small">
+            <th class="ps-4">Spécialité</th>
+            <th>Date demandée</th>
+            <th>Heure</th>
+            <th>Statut</th>
+            <th class="text-center pe-4">Actions</th>
+          </tr>
+        </thead>
+
+
+        <tbody>
+
+          @for (demande of demandeResponse.data || []; track demande.id) {
+
+          <tr>
+
+            <td class="ps-4 fw-semibold">
+              <i class="bi bi-heart-pulse text-success me-1"></i>
+              {{ demande.specialite }}
+            </td>
+
+            <td>
+              <i class="bi bi-calendar-event text-muted me-1"></i>
+              {{ demande.dateDemande }}
+            </td>
+
+            <td>
+              <i class="bi bi-clock text-muted me-1"></i>
+              {{ demande.heure }}
+            </td>
+
+            <td>
+              <app-badge [statut]="demande.statut"></app-badge>
+            </td>
+
+            <td class="text-center pe-4">
+
+              <button class="btn btn-sm btn-outline-success rounded-circle"
+                      title="Voir la demande">
+
+                <i class="bi bi-eye"></i>
+
+              </button>
+
+            </td>
+
+          </tr>
+
+          } @empty {
+
+          <tr>
+            <td colspan="5" class="text-center p-4">
+
+              <div class="alert alert-info mb-0">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Pas de demande disponible</strong>
+              </div>
+
+            </td>
+          </tr>
+
           }
 
-          <li class="page-item" [class.disabled]="desactiveSuivant">
-            <a class="page-link" href="#" (click)="onPageChange(demandeResponse.currentPage + 1)">
-              <i class="bi bi-chevron-right"></i>
-            </a>
-          </li>
+        </tbody>
 
-        </ul>
-      </nav>
+      </table>
+
     </div>
+
+  </div>
+
+
+
+  <!-- PAGINATION -->
+  <div class="d-flex justify-content-center mt-4">
+
+    <app-pagination
+      [pages]="demandeResponse.pages"
+      [currentPage]="demandeResponse.currentPage"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+
+  </div>
+
   } @else {
-    <div class="alert alert-info text-center">
-      <i class="bi bi-info-circle me-2"></i>
-      Aucune demande trouvée
-    </div>
+
+  <div class="mt-4">
+    <app-alert
+      [message]="'Aucune demande trouvée'"
+      [type]="'info'">
+    </app-alert>
+  </div>
+
   }
 
-
+</div>

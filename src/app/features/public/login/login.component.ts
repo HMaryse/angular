@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
-import { SecurityService } from '../../../core/services/security.service';
+import { Component, Inject, inject } from '@angular/core';
 import { UserLoginRequest } from '../../../core/models/user.model';
 import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule, JsonPipe } from '@angular/common';
 import { Router } from '@angular/router';
+import { SECURITY_SERVICE_TOKEN } from '../../../core/services/interfaces/security.interface.service';
+import { ISecurityService } from '../../../core/services/security.interface.service';
+
 
 @Component({
   selector: 'app-login',
@@ -17,7 +19,7 @@ export class LoginComponent {
     password: ''
   }
   errorMessage: string = '';
-  constructor(private securityService: SecurityService,private router: Router) {
+  constructor(@Inject(SECURITY_SERVICE_TOKEN) private securityService: ISecurityService,private router: Router) {
   }
   onLogin(formCtrl:NgForm): void {
     if(formCtrl.invalid) {

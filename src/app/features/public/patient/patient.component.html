@@ -102,6 +102,11 @@
                       Le numéro de téléphone est requis
                     </div>
                 }
+                @if(f['telephone']?.errors?.['pattern']) {
+                    <div class="text-danger mt-1">
+                      Le numéro de téléphone doit commencer par 77, 78 ou 75 et comporter 9 chiffres au total
+                    </div>
+                }
               }
             </div>
 
